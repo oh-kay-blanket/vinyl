@@ -19,6 +19,21 @@ module.exports = {
   },
   devServer: {
     proxy: {
+      "/api/itunes-lookup": {
+        target: "https://itunes.apple.com",
+        changeOrigin: true,
+        pathRewrite: { "^/api/itunes-lookup": "/lookup" },
+        onProxyReq: (proxyReq) => {
+          const keep = ["host", "accept-encoding"];
+          for (const name of proxyReq.getHeaderNames()) {
+            if (!keep.includes(name)) proxyReq.removeHeader(name);
+          }
+          proxyReq.setHeader(
+            "User-Agent",
+            "Mozilla/5.0 (compatible; VinylApp/1.0)",
+          );
+        },
+      },
       "/api/itunes": {
         target: "https://itunes.apple.com",
         changeOrigin: true,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Slider from "react-slick";
 import AudioPreview from "./AudioPreview";
+import RecordSleeve from "./RecordSleeve";
 
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -112,12 +113,11 @@ const ModalCell = ({ record, isActive, loadPreview }) => {
 
   return (
     <div className="modal-cell">
-      <img
-        loading="lazy"
-        alt=""
-        src={record.cover_image || placeholder}
-        onError={(e) => (e.target.src = placeholder)}
-      ></img>
+      <RecordSleeve
+        record={record}
+        placeholder={placeholder}
+        isActive={isActive}
+      />
       <div className="vinyl-wrapper">
         <div className="tonearm"></div>
         <div className="vinyl-shadow"></div>

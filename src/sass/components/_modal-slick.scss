@@ -132,6 +132,7 @@
       &.icon-close {
         top: 35px;
         right: 10px;
+        z-index: 10;
         transition:
           opacity 0.3s ease 0.15s,
           transform 0.3s ease 0.15s;
@@ -160,26 +161,325 @@
       padding: 40px 15px;
       box-sizing: border-box;
 
-      /* IMAGE */
-      img {
+      /* FLIPPABLE ALBUM SLEEVE */
+      .sleeve-scene {
         position: relative;
-        z-index: 1;
-        width: 65vw;
+        z-index: 2;
+        width: min(74vw, 44vh);
         max-width: 425px;
-        object-fit: contain;
-        transform: perspective(800px) rotateX(-4deg) rotateY(1deg);
+        aspect-ratio: 1 / 1;
+        margin-bottom: 0;
+        perspective: 1100px;
+        -webkit-perspective: 1100px;
         animation: fly-in-top 0.45s ease-out both;
-        border-radius: 2px;
-        box-shadow:
-          0 1px 0 rgba(255, 255, 255, 0.08),
-          0 2px 4px rgba(0, 0, 0, 0.2),
-          0 6px 12px rgba(0, 0, 0, 0.15),
-          0 12px 24px rgba(0, 0, 0, 0.1);
-        border: 1px solid rgba(0, 0, 0, 0.15);
-        outline: 1px solid rgba(255, 255, 255, 0.05);
+        transition:
+          width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          margin-bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        cursor: pointer;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
 
         @media (min-width: 1000px) {
-          width: 450px;
+          width: min(425px, 48vh);
+        }
+
+        &.is-flipped {
+          width: min(90vw, 56vh);
+          max-width: 520px;
+          margin-bottom: -56px;
+
+          @media (min-width: 1000px) {
+            width: min(520px, 60vh);
+            max-width: 520px;
+            margin-bottom: -68px;
+          }
+        }
+
+        &:focus-visible .sleeve-face {
+          outline: 2px solid $primary-light;
+          outline-offset: 3px;
+        }
+
+        .sleeve-card {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          transform-style: preserve-3d;
+          -webkit-transform-style: preserve-3d;
+          transform: rotateX(-4deg) rotateY(1deg);
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @media (hover: hover) {
+          &:not(.is-flipped):hover .sleeve-card {
+            transform: rotateX(-2deg) rotateY(6deg) scale(1.01);
+          }
+
+          &:not(.is-flipped):hover .sleeve-hint {
+            opacity: 1;
+            transform: scale(1.06);
+          }
+        }
+
+        &.is-flipped .sleeve-card {
+          transform: rotateX(0deg) rotateY(180deg);
+        }
+
+        &.is-flipped .sleeve-face--back {
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.1),
+            0 12px 24px rgba(0, 0, 0, 0.42),
+            0 24px 48px rgba(0, 0, 0, 0.38),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .sleeve-face {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          backface-visibility: hidden;
+          -webkit-backface-visibility: hidden;
+          border-radius: 3px;
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.08),
+            0 2px 4px rgba(0, 0, 0, 0.2),
+            0 6px 12px rgba(0, 0, 0, 0.15),
+            0 12px 24px rgba(0, 0, 0, 0.15);
+          border: 1px solid rgba(0, 0, 0, 0.2);
+          outline: 1px solid rgba(255, 255, 255, 0.05);
+          overflow: hidden;
+        }
+
+        .sleeve-face--front {
+          transform: rotateY(0deg) translateZ(1px);
+          background: #1b1819;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+
+          .sleeve-hint {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(18, 14, 15, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(252, 250, 244, 0.16);
+            color: $white;
+            opacity: 0.78;
+            transition:
+              opacity 0.2s ease,
+              transform 0.2s ease;
+            pointer-events: none;
+
+            .material-symbols-rounded {
+              font-size: 1.1rem;
+              line-height: 1;
+            }
+          }
+        }
+
+        .sleeve-face--back {
+          transform: rotateY(180deg) translateZ(1px);
+          display: flex;
+          flex-direction: column;
+          box-sizing: border-box;
+          padding: 14px 15px;
+          background: #141112;
+          box-shadow:
+            0 1px 0 rgba(255, 255, 255, 0.08),
+            0 4px 10px rgba(0, 0, 0, 0.32),
+            0 12px 26px rgba(0, 0, 0, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.09);
+          color: $white;
+          font-family: "Inter", sans-serif;
+          -webkit-font-smoothing: antialiased;
+
+          @media (min-width: 1000px) {
+            padding: 20px 22px;
+          }
+
+          // Subtle cardboard jacket spine crease along left edge
+          &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 5px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.07);
+            pointer-events: none;
+            z-index: 2;
+          }
+        }
+
+        .tracklist__bg {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transform: scale(1.04);
+          filter: blur(1.5px) saturate(0.9);
+          pointer-events: none;
+          z-index: 0;
+        }
+
+        .tracklist__scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            160deg,
+            rgba(10, 8, 9, 0.76) 0%,
+            rgba(10, 8, 9, 0.85) 100%
+          );
+          pointer-events: none;
+          z-index: 1;
+        }
+
+        .tracklist__body {
+          flex: 1;
+          min-height: 0;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          position: relative;
+          z-index: 2;
+
+          &--scrollable {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            overscroll-behavior: contain;
+            padding-right: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 163, 184, 0.45) transparent;
+
+            &::-webkit-scrollbar {
+              width: 3px;
+            }
+
+            &::-webkit-scrollbar-track {
+              background: transparent;
+            }
+
+            &::-webkit-scrollbar-thumb {
+              background: rgba(255, 163, 184, 0.45);
+              border-radius: 2px;
+            }
+          }
+        }
+
+        .tracklist__list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(var(--track-cols, 1), minmax(0, 1fr));
+          grid-template-rows: repeat(var(--track-rows, 1), minmax(0, auto));
+          grid-auto-flow: column;
+          row-gap: var(--track-row-gap, 4px);
+          column-gap: 14px;
+          font-size: var(--track-font-size, 13px);
+          line-height: var(--track-line-height, 1.25);
+          text-align: left;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+        }
+
+        .tracklist__disc {
+          font-size: 0.72em;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.1em;
+          color: $primary-light;
+          opacity: 0.9;
+          padding: 0.25em 0 0.15em;
+          border-bottom: 1px solid rgba(255, 163, 184, 0.2);
+          align-self: end;
+        }
+
+        .tracklist__item {
+          display: flex;
+          align-items: baseline;
+          gap: 0.45em;
+          min-width: 0;
+        }
+
+        .tracklist__num {
+          flex-shrink: 0;
+          font-size: 0.8em;
+          font-weight: 600;
+          font-variant-numeric: tabular-nums;
+          color: $primary-light;
+          opacity: 0.9;
+          min-width: 1.45em;
+        }
+
+        .tracklist__title {
+          flex: 1;
+          min-width: 0;
+          color: $white;
+          font-weight: 400;
+          overflow-wrap: break-word;
+          word-break: break-word;
+        }
+
+        .tracklist__state {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          text-align: center;
+          color: rgba(252, 250, 244, 0.85);
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+          font-size: 0.85rem;
+          padding: 12px;
+
+          .material-symbols-rounded {
+            font-size: 1.8rem;
+            color: $primary-light;
+            opacity: 0.85;
+          }
+        }
+
+        .tracklist__spinner {
+          animation: tracklist-spin 1s linear infinite;
+        }
+
+        .tracklist__retry {
+          margin-top: 4px;
+          padding: 6px 14px;
+          border-radius: 999px;
+          border: 1px solid rgba(255, 163, 184, 0.45);
+          background: rgba(255, 163, 184, 0.14);
+          color: $white;
+          font-family: "Inter", sans-serif;
+          font-size: 0.75rem;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background 0.2s ease;
+
+          &:hover {
+            background: rgba(255, 163, 184, 0.28);
+          }
         }
       }
 
@@ -519,15 +819,23 @@
     }
   }
 
+  @keyframes tracklist-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes fly-in-top {
     from {
       opacity: 0;
-      transform: perspective(800px) rotateX(-4deg) rotateY(1deg)
-        translateY(-80px);
+      transform: translateY(-80px);
     }
     to {
       opacity: 1;
-      transform: perspective(800px) rotateX(-4deg) rotateY(1deg);
+      transform: none;
     }
   }
 
