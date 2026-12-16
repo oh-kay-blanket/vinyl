@@ -9,7 +9,8 @@
     "build": "webpack --mode production",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist --cname vinyl.ohkaycomputer.com",
-    "sync": "node scripts/sync-discogs.js"
+    "sync": "node scripts/sync-discogs-new.js",
+    "sync:full": "node scripts/sync-discogs.js"
   },
   "keywords": [],
   "author": "",
